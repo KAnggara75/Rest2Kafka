@@ -1,5 +1,5 @@
 # -------- BACKEND BUILD STAGE --------
-FROM golang:1.26.3-bookworm AS builder
+FROM --platform=$BUILDPLATFORM golang:1.26.3-bookworm AS builder
 
 WORKDIR /build
 
@@ -17,10 +17,12 @@ RUN go mod download
 COPY . .
 
 # Build binary
+ARG TARGETOS
+ARG TARGETARCH
 RUN git config --global --add safe.directory /build && \
     COMMIT_ID="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)" && \
     BUILD_TIME="$(date -u +"%Y-%m-%dT%H:%M:%SZ")" && \
-    CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
+    CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH:-amd64} \
     go build \
       -trimpath \
       -buildvcs=false \
