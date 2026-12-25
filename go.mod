@@ -1,6 +1,6 @@
 module github.com/KAnggara75/Rest2Kafka
 
-go 1.27.5
+go 1.27
 
 require (
 	github.com/golang-jwt/jwt/v5 v5.4.0
