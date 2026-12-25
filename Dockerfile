@@ -1,5 +1,5 @@
 # -------- BACKEND BUILD STAGE --------
-FROM --platform=$BUILDPLATFORM golang:1.26.12-bookworm AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm AS builder
 
 WORKDIR /build
 
