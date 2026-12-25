@@ -2,20 +2,29 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Hanya branch `main` dan rilis terbaru dari `Rest2Kafka` yang menerima pembaruan keamanan.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Latest release (`main`) | :white_check_mark: |
+| Previous releases       | :x:                |
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+Mohon **jangan** membuka public GitHub issue untuk kerentanan keamanan.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Laporkan secara privat melalui [GitHub Security Advisories](https://github.com/KAnggara75/Rest2Kafka/security/advisories/new) dengan menyertakan:
+- Deskripsi kerentanan dan potensi dampaknya
+- Langkah reproduksi atau proof-of-concept (tanpa menyertakan kredensial asli, file `.env`, JWT secret, atau truststore produksi)
+- Versi atau commit hash yang terdampak
+
+### Ekspektasi Tindak Lanjut
+- **Konfirmasi awal:** dalam 3 hari kerja
+- **Evaluasi & rencana perbaikan:** dalam 7 hari kerja
+- Setelah perbaikan dirilis, advisory akan diperbarui dan dipublikasikan sesuai kesepakatan.
+
+## Security Practices
+Repositori ini menjalankan pemeriksaan keamanan otomatis melalui:
+- `govulncheck`, `staticcheck`, dan `gosec` pada CI & hook `pre-push`
+- **CodeQL** untuk analisis statis kode Go dan GitHub Actions
+- **Dependabot** untuk pembaruan dependensi `gomod`, `github-actions`, dan `docker`
