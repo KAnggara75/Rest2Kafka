@@ -1,3 +1,6 @@
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -5,21 +8,16 @@ repos:
       - id: trailing-whitespace
         exclude_types: [markdown]
         exclude: LICENSE
-        stages: [pre-commit]
 
       - id: end-of-file-fixer
         exclude: LICENSE
-        stages: [pre-commit]
 
       - id: check-yaml
         args: [--allow-multiple-documents]
-        stages: [pre-commit]
 
       - id: check-added-large-files
-        stages: [pre-commit]
 
       - id: check-merge-conflict
-        stages: [pre-commit]
 
   - repo: https://github.com/tekwizely/pre-commit-golang
     rev: v1.0.0-rc.2
@@ -29,35 +27,33 @@ repos:
           - "-local"
           - "github.com/KAnggara75/Rest2Kafka"
           - "-w"
-        stages: [pre-commit]
 
       - id: go-vet-repo-mod
-        stages: [pre-commit]
 
       - id: go-mod-tidy
-        stages: [pre-commit]
 
   - repo: https://github.com/beeper/pre-commit-go
     rev: v0.4.2
     hooks:
       - id: zerolog-use-stringer
-        stages: [pre-commit]
 
   - repo: local
     hooks:
-      # ===== PRE-PUSH (lebih berat) =====
+      # ===== PRE-PUSH (lebih berat, hanya jalan jika ada perubahan Go/mod/sum) =====
       - id: gotest
         name: go test (unit tests)
         entry: go test ./...
         language: system
         pass_filenames: false
+        files: '\.(go|mod|sum)$'
         stages: [pre-push]
 
       - id: gobuild
         name: go build (compile check)
-        entry: go build -o ./tmp/main ./cmd/rest2kafka/main.go
+        entry: go build ./...
         language: system
         pass_filenames: false
+        files: '\.(go|mod|sum)$'
         stages: [pre-push]
 
       - id: govulncheck
@@ -65,6 +61,7 @@ repos:
         entry: govulncheck ./...
         language: system
         pass_filenames: false
+        files: '\.(go|mod|sum)$'
         stages: [pre-push]
 
       - id: staticcheck
@@ -72,6 +69,7 @@ repos:
         entry: staticcheck ./...
         language: system
         pass_filenames: false
+        files: '\.(go|mod|sum)$'
         stages: [pre-push]
 
       - id: gosec
@@ -79,4 +77,5 @@ repos:
         entry: gosec ./...
         language: system
         pass_filenames: false
+        files: '\.(go|mod|sum)$'
         stages: [pre-push]
